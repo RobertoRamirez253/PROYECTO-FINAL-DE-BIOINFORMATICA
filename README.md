@@ -19,10 +19,13 @@ El trabajo implementa las dos ramas de análisis que propone el proyecto:
 | **A — FASTQ** | Lecturas Illumina del proyecto ENA `ERP014555` | Demostrar el ciclo completo FASTQ → VCF anotado | BAM, VCF filtrado, VCF anotado por SnpEff |
 | **B — Genotipos publicados** | Matriz PLINK `1011GWASMatrix` + fenotipos de 971 cepas | GWAS poblacional con potencia estadística real | PCA, GWAS, Manhattan, QQ, genes candidatos |
 
-Las dos ramas **convergen** en un módulo de integración genotipo–fenotipo que
-valida la correspondencia de identificadores y **detiene el pipeline** si la
-integración es ambigua. El resultado es un sistema capaz de reproducir el
-análisis completo con un solo comando.
+Ambas ramas están implementadas de forma independiente y **convergen** en un
+módulo de integración genotipo–fenotipo que valida la correspondencia de
+identificadores y **detiene el pipeline** si la integración es ambigua. En la
+ejecución que se documenta aquí es la rama B la que alimenta esa integración,
+porque los identificadores de la rama A no pudieron resolverse de forma
+inequívoca (§3). El resultado es un sistema capaz de reproducir el análisis
+completo con un solo comando.
 
 ---
 
