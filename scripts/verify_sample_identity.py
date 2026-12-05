@@ -125,7 +125,9 @@ def main() -> int:
             f = line.rstrip("\n").split("\t")
             samples.append(f[1])
             matrix.append(f[5:])
-    mat = np.array(matrix, dtype=float)
+    mat = np.array(matrix, dtype=object)
+    mat[mat == "NA"] = np.nan
+    mat = mat.astype(float)
     mat[mat < 0] = np.nan
 
     q = np.array([s[1] for s in shared], dtype=float)

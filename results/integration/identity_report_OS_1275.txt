@@ -1,0 +1,6 @@
+sample                : OS_1275
+sites compared        : 5,000
+best match            : ADT (|r| = 0.5337)
+second best           : SACE_GAV (|r| = 0.4501)
+gap                   : 0.0836
+verdict               : unresolved

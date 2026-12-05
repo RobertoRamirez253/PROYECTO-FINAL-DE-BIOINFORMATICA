@@ -121,11 +121,18 @@ con secuenciación paired-end y tamaño de archivo manejable. La tabla
 `config/sample_id_mapping.tsv` documenta la correspondencia entre el
 identificador canónico, el *alias* de ENA, la corrida y el identificador
 fenotípico. Los alias de ENA (`sample_BCM_4932_OS_1275`) **no** coinciden con
-los códigos de tres letras de la matriz de fenotipos (`AAA`, `AAB`, …); el
-script [`scripts/verify_sample_identity.py`](scripts/verify_sample_identity.py)
-resuelve esa correspondencia comparando los genotipos obtenidos de las lecturas
-con los genotipos publicados (correlación de dosis alélicas). Este punto se
-discute en la sección de limitaciones.
+los códigos de tres letras de la matriz de fenotipos (`AAA`, `AAB`, …) y esa
+correspondencia no está publicada. El script
+[`scripts/verify_sample_identity.py`](scripts/verify_sample_identity.py) la
+aborda empíricamente comparando las dosis alélicas de las lecturas con las de
+las 1.008 cepas publicadas; el resultado fue **no concluyente** (mejor
+correlación |r| = 0,53 y 0,35 frente a 0,45 y 0,29 del segundo candidato), muy
+probablemente porque la matriz publicada codifica los alelos como `1`/`2` sin
+declarar cuál es el alelo de referencia y la orientación cambia variante a
+variante. Por eso la rama A se documenta como **demostración técnica del ciclo
+FASTQ → VCF anotado** y el GWAS poblacional se realiza íntegramente con la
+rama B, cuyos identificadores sí están verificados. Los reportes de identidad
+quedan en `results/integration/identity_OS_{1275,611}/identity_report.txt`.
 
 ---
 
@@ -549,8 +556,9 @@ asociaciones causales confirmadas.
 - No se incluye matriz de parentesco ni modelos lineales mixtos: el ajuste por
   componentes principales no elimina por completo la estructura familiar, como
   muestra el factor de inflación residual.
-- La correspondencia ENA ↔ código de tres letras no está publicada; se resuelve
-  por concordancia de genotipos y se documenta en la tabla de mapeo.
+- La correspondencia ENA ↔ código de tres letras no está publicada; el intento
+  de resolverla por concordancia de genotipos no fue concluyente y se documenta
+  como tal en la tabla de mapeo y en los reportes de identidad.
 - El entorno de ejecución de referencia usado para este repositorio fue WSL2
   (Kali) con las herramientas instaladas localmente; el perfil Docker no se
   validó en este equipo porque el demonio no estaba activo.
