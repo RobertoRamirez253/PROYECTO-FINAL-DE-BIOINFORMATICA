@@ -1,0 +1,12 @@
+# Sample manifest validation
+
+samples in manifest      : 2
+rows in mapping table    : 2
+canonical ids in mapping : 2
+samples validated        : 2
+errors                   : 0
+warnings                 : 2
+
+## Warnings
+- OS_1275: FASTQ not on disk; the download module must run first
+- OS_611: FASTQ not on disk; the download module must run first

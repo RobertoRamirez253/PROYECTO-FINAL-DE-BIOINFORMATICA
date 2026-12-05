@@ -1,0 +1,68 @@
+{
+  "variant_filtering": {
+    "stages": [
+      "raw",
+      "normalised",
+      "biallelic_snps",
+      "dp_gq_masked",
+      "qual_filtered",
+      "final"
+    ],
+    "counts": [
+      110141,
+      111462,
+      105579,
+      105579,
+      103858,
+      98901
+    ]
+  },
+  "consequences": {
+    "consequences": {
+      "upstream gene variant": 298097,
+      "downstream gene variant": 286825,
+      "synonymous variant": 40700,
+      "intergenic region": 37509,
+      "missense variant": 20226,
+      "intron variant": 705,
+      "non coding transcript exon variant": 650,
+      "stop gained": 153,
+      "stop retained variant": 71,
+      "start lost": 44,
+      "stop lost": 41,
+      "splice region variant": 3
+    }
+  },
+  "pca": {
+    "n": 1008,
+    "pc1_var": 32.44912068231977,
+    "pc2_var": 12.308142549678504
+  },
+  "manhattan": {
+    "n_tested": 82721,
+    "bonferroni": 6.218645771557186
+  },
+  "qq": {
+    "lambda": 3.761434578158367,
+    "n": 82721
+  },
+  "genotype_phenotype": {
+    "variant": "rs60457",
+    "group_sizes": {
+      "0": 138,
+      "1": 37,
+      "2": 792
+    },
+    "group_means": {
+      "0": 0.12096328072463768,
+      "1": 0.09774504324324326,
+      "2": 0.14193303093434342
+    }
+  },
+  "coverage": {
+    "mean_depth": 263.2510625
+  },
+  "maf": {
+    "n": 82721
+  }
+}

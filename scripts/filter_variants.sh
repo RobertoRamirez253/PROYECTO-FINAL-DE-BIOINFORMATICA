@@ -42,8 +42,16 @@ tabix -f -p vcf "$OUT/02.biallelic_snps.vcf.gz"
 SNP_N=$(count "$OUT/02.biallelic_snps.vcf.gz")
 
 echo "[4/7] DP<$MIN_DP or GQ<$MIN_GQ -> missing genotype" | tee -a "$LOG"
+# GQ is emitted by `bcftools call -a GQ`; if it is absent (older call sets) the
+# depth filter is applied alone rather than failing the whole run.
+if bcftools view -h "$OUT/02.biallelic_snps.vcf.gz" | grep -q '##FORMAT=<ID=GQ'; then
+    MASK_EXPR="FMT/DP<${MIN_DP} || FMT/GQ<${MIN_GQ}"
+else
+    MASK_EXPR="FMT/DP<${MIN_DP}"
+    echo "WARNING: FORMAT/GQ not present, masking on depth only" | tee -a "$LOG"
+fi
 bcftools +setGT "$OUT/02.biallelic_snps.vcf.gz" -Oz -o "$OUT/03.dp_gq_masked.vcf.gz" \
-    -- -t q -n . -i "FMT/DP<${MIN_DP} || FMT/GQ<${MIN_GQ}" 2>>"$LOG"
+    -- -t q -n . -i "$MASK_EXPR" 2>>"$LOG"
 tabix -f -p vcf "$OUT/03.dp_gq_masked.vcf.gz"
 
 echo "[5/7] QUAL >= $MIN_QUAL" | tee -a "$LOG"

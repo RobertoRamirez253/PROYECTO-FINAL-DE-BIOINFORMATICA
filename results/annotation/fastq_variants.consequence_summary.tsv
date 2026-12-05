@@ -1,0 +1,15 @@
+consequence	n_variants	percentage
+upstream_gene_variant	298097	43.52
+downstream_gene_variant	286825	41.87
+synonymous_variant	40700	5.94
+intergenic_region	37509	5.48
+missense_variant	20226	2.95
+intron_variant	705	0.10
+non_coding_transcript_exon_variant	650	0.09
+stop_gained	153	0.02
+stop_retained_variant	71	0.01
+start_lost	44	0.01
+stop_lost	41	0.01
+splice_region_variant	3	0.00
+splice_acceptor_variant	1	0.00
+splice_donor_variant	1	0.00

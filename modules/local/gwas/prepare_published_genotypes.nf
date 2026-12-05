@@ -23,18 +23,20 @@ process PREPARE_PUBLISHED_GENOTYPES {
     script:
     """
     tar -xzf '${matrix}'
-    mv 1011GWAS_matrix.bed published.bed
-    mv 1011GWAS_matrix.bim published.bim
-    mv 1011GWAS_matrix.fam published.fam
+    mv 1011GWAS_matrix.bed raw.bed
+    mv 1011GWAS_matrix.bim raw.bim
+    mv 1011GWAS_matrix.fam raw.fam
 
-    # 17 contigs are distributed (16 nuclear + mitochondrial); keep 1..16
-    plink2 --bfile published --chr 1-16 --make-bed --out published16 > plink_chr.log 2>&1
+    # 17 contigs are distributed (16 nuclear + mitochondrial); keep 1..16.
+    # The filtered fileset becomes the branch-B genotype input.
+    plink2 --bfile raw --chr 1-16 --make-bed --out published > plink_chr.log 2>&1
+    tail -5 plink_chr.log
 
-    awk '{print \$1"\\t"\$2}' published16.fam | \\
+    awk '{print \$1"\\t"\$2}' published.fam | \\
         awk 'BEGIN{OFS="\\t"; print "FID","IID"} {print}' > published_samples.tsv
 
     python3 ${projectDir}/scripts/published_sites_vcf.py \\
-        --bim published16.bim \\
+        --bim published.bim \\
         --sizes '${sizes}' \\
         --gvcf '${gvcf}' \\
         --out published_sites.vcf 2> sites.log
@@ -43,9 +45,9 @@ process PREPARE_PUBLISHED_GENOTYPES {
     {
       echo "# Published genotype matrix"
       echo ""
-      echo "samples            : \$(wc -l < published16.fam)"
-      echo "variants           : \$(wc -l < published16.bim)"
-      echo "contigs            : \$(cut -f1 published16.bim | sort -uV | tr '\\n' ' ')"
+      echo "samples            : \$(wc -l < published.fam)"
+      echo "variants           : \$(wc -l < published.bim)"
+      echo "contigs            : \$(cut -f1 published.bim | sort -uV | tr '\\n' ' ')"
       echo "site VCF records   : \$(grep -vc '^#' published_sites.vcf)"
       cat sites.log
     } > published_summary.txt

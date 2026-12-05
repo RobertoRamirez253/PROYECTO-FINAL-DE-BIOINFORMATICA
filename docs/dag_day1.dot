@@ -1,0 +1,103 @@
+digraph "dag_day1" {
+rankdir=TB;
+v0 [shape=point,label="",fixedsize=true,width=0.1];
+v2 [label="FASTQ2GWAS:PREPARE_SAMPLES"];
+v0 -> v2 [label="samples"];
+
+v1 [shape=point,label="",fixedsize=true,width=0.1];
+v2 [label="FASTQ2GWAS:PREPARE_SAMPLES"];
+v1 -> v2 [label="mapping"];
+
+v2 [label="FASTQ2GWAS:PREPARE_SAMPLES"];
+v5 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="splitCsv"];
+v2 -> v5;
+
+v2 [label="FASTQ2GWAS:PREPARE_SAMPLES"];
+v4 [shape=point];
+v2 -> v4;
+
+v2 [label="FASTQ2GWAS:PREPARE_SAMPLES"];
+v3 [shape=point];
+v2 -> v3;
+
+v5 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="splitCsv"];
+v6 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="map"];
+v5 -> v6;
+
+v6 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="map"];
+v14 [label="FASTQ2GWAS:READ_QC"];
+v6 -> v14;
+
+v7 [shape=point,label="",fixedsize=true,width=0.1];
+v9 [label="FASTQ2GWAS:PREPARE_REFERENCE"];
+v7 -> v9 [label="fasta"];
+
+v8 [shape=point,label="",fixedsize=true,width=0.1];
+v9 [label="FASTQ2GWAS:PREPARE_REFERENCE"];
+v8 -> v9 [label="gff"];
+
+v9 [label="FASTQ2GWAS:PREPARE_REFERENCE"];
+v16 [label="FASTQ2GWAS:ALIGNMENT"];
+v9 -> v16;
+
+v9 [label="FASTQ2GWAS:PREPARE_REFERENCE"];
+v13 [shape=point];
+v9 -> v13;
+
+v9 [label="FASTQ2GWAS:PREPARE_REFERENCE"];
+v12 [shape=point];
+v9 -> v12;
+
+v9 [label="FASTQ2GWAS:PREPARE_REFERENCE"];
+v11 [shape=point];
+v9 -> v11;
+
+v9 [label="FASTQ2GWAS:PREPARE_REFERENCE"];
+v10 [shape=point];
+v9 -> v10;
+
+v14 [label="FASTQ2GWAS:READ_QC"];
+v16 [label="FASTQ2GWAS:ALIGNMENT"];
+v14 -> v16;
+
+v14 [label="FASTQ2GWAS:READ_QC"];
+v15 [shape=point];
+v14 -> v15;
+
+v16 [label="FASTQ2GWAS:ALIGNMENT"];
+v17 [label="FASTQ2GWAS:BAM_PROCESSING"];
+v16 -> v17;
+
+v17 [label="FASTQ2GWAS:BAM_PROCESSING"];
+v20 [shape=point];
+v17 -> v20;
+
+v17 [label="FASTQ2GWAS:BAM_PROCESSING"];
+v19 [shape=point];
+v17 -> v19;
+
+v17 [label="FASTQ2GWAS:BAM_PROCESSING"];
+v21 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="collect"];
+v17 -> v21;
+
+v17 [label="FASTQ2GWAS:BAM_PROCESSING"];
+v18 [shape=point];
+v17 -> v18;
+
+v21 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="collect"];
+v22 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="map"];
+v21 -> v22;
+
+v22 [shape=circle,label="",fixedsize=true,width=0.1,xlabel="map"];
+v23 [shape=point];
+v22 -> v23;
+
+v24 [shape=point,label="",fixedsize=true,width=0.1,xlabel="channel.empty"];
+v25 [shape=point];
+v24 -> v25;
+
+v26 [shape=point,label="",fixedsize=true,width=0.1,xlabel="channel.empty"];
+v27 [shape=point];
+v26 -> v27;
+
+}

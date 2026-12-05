@@ -1,0 +1,12 @@
+# GWAS (PLINK 2 --glm)
+
+model              : additive linear regression, covariates PC1,PC2,PC3,PC4,PC5,PC6,PC7,PC8,PC9,PC10
+variants tested    : 82721
+Bonferroni alpha   : 0.05/82721 = 6.044e-07
+significant hits   : 2180
+top variant        : rs60457
+
+1:31605 rs1 A1=1 beta=-0.0335447 se=0.00600879 p=3.08824e-08
+1:31692 rs2 A1=1 beta=-0.0101287 se=0.0108557 p=0.351044
+1:31737 rs3 A1=1 beta=0.0214834 se=0.00879888 p=0.0148028
+1:31917 rs4 A1=1 beta=0.0209708 se=0.00612338 p=0.000641678

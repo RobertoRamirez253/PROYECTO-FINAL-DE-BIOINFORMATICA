@@ -1,0 +1,3 @@
+sample_id	canonical_id	phenotype_id	run_accession	rg_id	rg_sm	fastq_1	fastq_2	url_1	url_2	layout
+OS_1275	OS_1275	NA	ERR1308579	ERR1308579	OS_1275	data/raw/fastq/ERR1308579_1.fastq.gz	data/raw/fastq/ERR1308579_2.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR130/009/ERR1308579/ERR1308579_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR130/009/ERR1308579/ERR1308579_2.fastq.gz	PAIRED
+OS_611	OS_611	NA	ERR1308587	ERR1308587	OS_611	data/raw/fastq/ERR1308587_1.fastq.gz	data/raw/fastq/ERR1308587_2.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR130/007/ERR1308587/ERR1308587_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR130/007/ERR1308587/ERR1308587_2.fastq.gz	PAIRED

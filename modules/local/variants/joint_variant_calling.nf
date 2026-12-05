@@ -24,7 +24,7 @@ process JOINT_VARIANT_CALLING {
         -q 20 -Q 20 -d 1000 \\
         -a AD,DP,SP \\
         ${bams} \\
-      | bcftools call -mv --ploidy 2 -Oz -o variants.raw.vcf.gz
+      | bcftools call -mv --ploidy 2 -a GQ -Oz -o variants.raw.vcf.gz
 
     tabix -p vcf variants.raw.vcf.gz
     echo "samples: \$(bcftools query -l variants.raw.vcf.gz | wc -l)"

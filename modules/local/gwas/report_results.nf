@@ -44,6 +44,7 @@ process REPORT_RESULTS {
         --maf '${afreq}' \\
         --outdir . \\
         --alpha ${params.alpha} \\
+        --n-pcs ${params.n_pcs} \\
         --phenotype-name ${params.phenotype}
     ls -la fig*.png
     """

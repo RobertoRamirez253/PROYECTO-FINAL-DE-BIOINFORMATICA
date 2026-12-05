@@ -1,0 +1,10 @@
+{
+  "phenotype": "YPDCAFEIN50",
+  "n_genotyped": 1008,
+  "n_phenotyped": 971,
+  "n_covariates": 1008,
+  "n_matched": 968,
+  "n_excluded": 40,
+  "n_unmapped": 40,
+  "n_pcs": 10
+}

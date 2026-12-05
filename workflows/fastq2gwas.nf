@@ -7,6 +7,9 @@ include { BAM_PROCESSING }          from '../modules/local/alignment/bam_process
 include { JOINT_VARIANT_CALLING }   from '../modules/local/variants/joint_variant_calling.nf'
 include { FILTER_VARIANTS }         from '../modules/local/variants/filter_variants.nf'
 include { ANNOTATE_VARIANTS }       from '../modules/local/variants/annotate_variants.nf'
+// The same module annotates the called variants (branch A) and the published
+// GWAS sites (branch B); Nextflow needs an alias for the second call.
+include { ANNOTATE_VARIANTS as ANNOTATE_PUBLISHED } from '../modules/local/variants/annotate_variants.nf'
 include { PREPARE_PUBLISHED_GENOTYPES } from '../modules/local/gwas/prepare_published_genotypes.nf'
 include { POPULATION_QC }           from '../modules/local/gwas/population_qc.nf'
 include { PCA }                     from '../modules/local/gwas/pca.nf'
@@ -123,9 +126,9 @@ workflow FASTQ2GWAS {
 
         def published_annotation_table = file("${projectDir}/config/empty_annotation.tsv")
         if (has_gvcf) {
-            ANNOTATE_VARIANTS(PREPARE_PUBLISHED_GENOTYPES.out.sites,
-                              PREPARE_REFERENCE.out.snpeff, 'published_sites')
-            published_annotation_table = ANNOTATE_VARIANTS.out.table
+            ANNOTATE_PUBLISHED(PREPARE_PUBLISHED_GENOTYPES.out.sites,
+                               PREPARE_REFERENCE.out.snpeff, 'published_sites')
+            published_annotation_table = ANNOTATE_PUBLISHED.out.table
         }
 
         REPORT_RESULTS(FILTER_VARIANTS.out.stats,

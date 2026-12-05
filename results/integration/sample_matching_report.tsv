@@ -1,0 +1,8 @@
+step	n_samples
+genotyped samples	1008
+samples with covariates	1008
+phenotyped samples (YPDCAFEIN50)	971
+identifier mappings	2
+samples excluded without phenotype	40
+S_GWAS (genotypes & phenotypes & covariates)	968
+status	OK

@@ -1,0 +1,3 @@
+canonical_id	phenotype_id	run_accession	published_vcf_id	ena_sample_accession	identity_status	note
+OS_1275	NA	ERR1308579	NA	SAMEA3895484	unresolved	Alias ENA: sample_BCM_4932_OS_1275. La correspondencia con el identificador fenotipico de 3 letras (AAA..) no esta publicada; se verifica por concordancia de genotipos (verify_sample_identity.py).
+OS_611	NA	ERR1308587	NA	SAMEA3895095	unresolved	Alias ENA: sample_BCM_4932_OS_611. Verificacion de identidad por concordancia de genotipos.

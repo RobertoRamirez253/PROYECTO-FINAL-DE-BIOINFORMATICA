@@ -74,6 +74,7 @@ def cli() -> argparse.Namespace:
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--alpha", type=float, default=0.05)
     ap.add_argument("--phenotype-name", default="phenotype")
+    ap.add_argument("--n-pcs", type=int, default=10, help="number of PCs used as covariates")
     return ap.parse_args()
 
 
@@ -159,7 +160,7 @@ def fig_pca(eigenvec: Path, eigenval: Path, out: Path, phenotype_name: str) -> d
                label=f"n = {len(vectors)} isolates")
     ax.set_xlabel(f"PC1 ({var[0]:.1f}% of variance)")
     ax.set_ylabel(f"PC2 ({var[1]:.1f}% of variance)")
-    ax.set_title("Population structure of the 1,011 S. cerevisiae isolates")
+    ax.set_title(f"Population structure of {len(vectors)} S. cerevisiae isolates")
     ax.legend(loc="upper right", frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(out)
@@ -187,7 +188,7 @@ def load_gwas(path: Path) -> list[dict]:
 
 
 def fig_manhattan(rows: list[dict], sizes: dict[str, int], out: Path,
-                  alpha: float, top_hits: list[dict]) -> dict:
+                  alpha: float, top_hits: list[dict], n_pcs: int = 10) -> dict:
     offsets, running = {}, 0
     for chrom, length in sizes.items():
         offsets[chrom] = running
@@ -235,7 +236,7 @@ def fig_manhattan(rows: list[dict], sizes: dict[str, int], out: Path,
                     fontsize=6.5, color="#742a2a")
     ax.set_xlabel("chromosome (I..XVI, concatenated)")
     ax.set_ylabel(r"$-\log_{10}(p)$")
-    ax.set_title("GWAS of caffeine 50 mM resistance (linear regression, 3 PCs)")
+    ax.set_title(f"GWAS of caffeine 50 mM resistance (linear regression, {n_pcs} PCs)")
     ax.set_xticks([offsets[c] + sizes[c] / 2 for c in order])
     ax.set_xticklabels(order, fontsize=7.5)
     ax.legend(loc="upper right", frameon=False, fontsize=7.5)
@@ -288,7 +289,9 @@ def fig_genotype_phenotype(raw: Path, out: Path, top_id: str) -> dict:
             pheno = float(r[pheno_col])
         except (ValueError, IndexError):
             continue
-        if dosage in groups and math.isfinite(pheno):
+        # PLINK writes -9 for samples without a phenotype and -9 is also the
+        # usual "missing" sentinel; the phenotype itself is a growth ratio >= 0
+        if dosage in groups and math.isfinite(pheno) and 0.0 <= pheno <= 10.0:
             groups[dosage].append(pheno)
 
     present = [(k, v) for k, v in groups.items() if v]
@@ -377,7 +380,8 @@ def main() -> int:
         r["CHROM"] = roman.get(str(r["CHROM"]).lstrip("chr"), r["CHROM"])
     gwas.sort(key=lambda r: float(r["P"]) if r.get("P") else 1.0)
     results["manhattan"] = fig_manhattan(gwas, sizes,
-                                         outdir / "fig4_manhattan.png", args.alpha, gwas[:5])
+                                         outdir / "fig4_manhattan.png", args.alpha,
+                                         gwas[:5], args.n_pcs)
     results["qq"] = fig_qq(gwas, outdir / "fig5_qq.png")
     top = gwas[0]
     results["genotype_phenotype"] = fig_genotype_phenotype(
