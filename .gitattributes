@@ -1,0 +1,9 @@
+﻿# Normalise line endings: the pipeline runs on Linux/WSL and the shell and
+# Nextflow files must not contain CRLF.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gz binary
+*.bam binary
+*.pdf binary
+*.docx binary

@@ -1,0 +1,17 @@
+parameter	value	unit	description
+phenotype_name	YPDCAFEIN50	-	Condition column selected from phenoMatrix_35ConditionsNormalizedByYPD.tab.gz
+phenotype_description	Caffeine 50 mM resistance	-	Growth ratio relative to YPD 30C (quantitative)
+min_maf	0.05	-	Minor allele frequency threshold (population QC)
+min_mac	5	-	Minor allele count threshold (population QC)
+max_sample_missing	0.10	-	Maximum per-sample missingness
+max_variant_missing	0.10	-	Maximum per-variant missingness
+min_qual	30	-	Minimum variant QUAL for the FASTQ branch
+min_dp	5	-	Minimum genotype depth (lower values set to missing)
+min_gq	20	-	Minimum genotype quality (lower values set to missing)
+min_trimmed_length	50	bp	fastp minimum read length after trimming
+min_phred	20	-	fastp qualified quality phred
+n_pcs	10	-	Principal components used as GWAS covariates (3 PCs leave lambda=28; 10 PCs reduce it to 3.8)
+alpha	0.05	-	Family-wise error rate for Bonferroni correction
+ld_window	50	SNPs	LD pruning window (--indep-pairwise 50 5 0.2)
+ld_step	5	SNPs	LD pruning step
+ld_r2	0.2	-	LD pruning r2 threshold
