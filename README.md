@@ -225,7 +225,17 @@ bash scripts/run_pipeline.sh day3      # ejecuta los tres días y renderiza los 
 | `--download_fastq` | `false` | Descargar las lecturas dentro del pipeline |
 | `--published_gvcf` | `1011Matrix.gvcf.gz` | gVCF para anotar los sitios del GWAS |
 
-### 5.4 Reanudación y trazabilidad
+### 5.4 Escalar a 10 (o 20) muestras
+
+El pipeline no tiene ningún límite interno en el número de muestras: para añadir
+aislamientos basta agregar filas a `config/samples.tsv` (y a
+`config/sample_id_mapping.tsv`) con el `run_accession` de ENA, los nombres de
+archivo y las dos URLs. `READ_QC` y `ALIGNMENT` se ejecutan en paralelo por
+muestra y `JOINT_VARIANT_CALLING` espera a que estén todos los BAM. El costo
+principal es el almacenamiento: cada muestra ocupa ~3,2 GB de FASTQ, ~2,4 GB de
+BAM y ~1,6 GB de FASTQ limpio.
+
+### 5.5 Reanudación y trazabilidad
 
 Nextflow guarda el *hash* de cada tarea: `-resume` sólo ejecuta lo que cambió.
 Cada ejecución deja `results/reports/trace_<stage>.tsv` (tiempos, CPU, memoria,
