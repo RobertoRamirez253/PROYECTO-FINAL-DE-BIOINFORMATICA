@@ -383,7 +383,9 @@ alinean contra los 16 cromosomas; los duplicados marcados son 568.011 y 601.168
 (~1,7 %), coherentes con una librería de alta cobertura. La cobertura es
 uniforme a lo largo del genoma (figura 7) y el campo `SM` del *read group*
 coincide con el identificador canónico en ambos BAM (verificado con
-`samtools view -H`).
+`samtools view -H`). El pico de profundidad del cromosoma XII (383×) es
+esperable: alberga el *locus* de ADNr, cuyas repeticiones atraen lecturas de
+copias parálogas y concentran la cobertura en una región pequeña.
 
 **Llamado y filtrado de variantes.** El llamado conjunto sobre los dos BAM
 produjo **110.141 variantes crudas** en los 16 cromosomas. La cascada de
@@ -470,6 +472,21 @@ variantes "significativas"), un ejemplo claro de por qué el ajuste por PCA debe
 evaluarse y no asumirse. Aun con 10 PCs, λ = 3,76 indica que queda parentesco
 residual: el proyecto no exige matriz de parentesco ni modelos lineales mixtos,
 y esa es la principal limitación estadística de este análisis.
+
+La comparación se reproduce con:
+
+```bash
+nextflow run main.nf -profile local --stage day3 --n_pcs 3 \
+    --outdir results_3pcs -resume
+```
+
+El cambio de covariables **reordena las señales**, que es justamente el punto:
+con 3 PCs la variante líder es `rs7195` (III:66.729, p = 4,8 × 10⁻³⁹), mientras
+que con 10 PCs esa misma variante baja a p = 2,2 × 10⁻¹³ y la señal más fuerte
+pasa a ser `rs60457` (XIII:640.415, p = 4,3 × 10⁻²²). Parte de la señal del
+cromosoma III era, por tanto, estructura poblacional mal controlada; el locus
+del cromosoma XIII se mantiene y es el candidato más robusto. El reporte del
+análisis con 3 PCs se conserva en `results/gwas/gwas_3pcs_report.txt`.
 
 ### 8.3 Figuras generadas
 
