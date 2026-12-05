@@ -1,0 +1,3 @@
+sample_id	canonical_id	run_accession	fastq_1	fastq_2	url_1	url_2	ena_sample_accession	layout
+OS_1275	OS_1275	ERR1308579	data/raw/fastq/ERR1308579_1.fastq.gz	data/raw/fastq/ERR1308579_2.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR130/009/ERR1308579/ERR1308579_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR130/009/ERR1308579/ERR1308579_2.fastq.gz	SAMEA3895484	PAIRED
+OS_611	OS_611	ERR1308587	data/raw/fastq/ERR1308587_1.fastq.gz	data/raw/fastq/ERR1308587_2.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR130/007/ERR1308587/ERR1308587_1.fastq.gz	https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR130/007/ERR1308587/ERR1308587_2.fastq.gz	SAMEA3895095	PAIRED

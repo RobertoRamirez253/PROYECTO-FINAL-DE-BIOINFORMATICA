@@ -1,0 +1,32 @@
+# Conda environment with every tool used by the pipeline.
+#   conda env create -f environments/environment.yml
+#   conda activate fastq-to-gwas
+#   nextflow run main.nf -profile local
+name: fastq-to-gwas
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # workflow engine
+  - nextflow=24.10.5
+  - openjdk=17
+  # read QC and alignment
+  - fastp=0.23.4
+  - bwa=0.7.17
+  - samtools=1.19.2
+  # variant calling, filtering and annotation
+  - bcftools=1.19
+  - htslib=1.19
+  - snpeff=5.2
+  # population genetics and GWAS
+  - plink2=2.00a5.10
+  # analysis and figures
+  - python=3.11
+  - pandas=2.2
+  - numpy=1.26
+  - matplotlib=3.8
+  # utilities
+  - aria2=1.36
+  - curl
+  - graphviz
