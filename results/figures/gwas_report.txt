@@ -1,0 +1,11 @@
+# GWAS and QC summary
+
+phenotype: YPDCAFEIN50
+samples in GWAS: 968
+variants tested: 82,721
+Bonferroni threshold: p < 6.044e-07 (-log10 = 6.22)
+genomic inflation lambda: 3.761
+top variant: rs60457 (XIII:640415) beta=-0.0488036 p=4.26971e-22
+PCA: PC1 32.4% / PC2 12.3% of variance over 1008 isolates
+
+variants below Bonferroni: 2180

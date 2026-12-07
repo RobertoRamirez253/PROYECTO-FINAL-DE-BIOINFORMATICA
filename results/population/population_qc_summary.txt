@@ -1,0 +1,7 @@
+# Population QC
+
+input samples      : 1011
+input variants     : 82869
+retained samples   : 1008
+retained variants  : 82721
+MAF >= 0.05 | MAC >= 5 | geno <= 0.10 | mind <= 0.10

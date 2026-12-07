@@ -1,0 +1,26 @@
+# Reference preparation report
+
+source FASTA : GCF_000146045.2_R64_genomic.fna.gz
+source GFF3  : GCF_000146045.2_R64_genomic.gff.gz
+chromosomes  : 16 nuclear (mitochondrion excluded)
+genome size  : 12,071,326 bp
+GFF3 features kept    : 26,904
+GFF3 features dropped : 231 (mitochondrion/other)
+
+chrom	length_bp	refseq
+I	230218	NC_001133.9
+II	813184	NC_001134.8
+III	316620	NC_001135.5
+IV	1531933	NC_001136.10
+V	576874	NC_001137.3
+VI	270161	NC_001138.5
+VII	1090940	NC_001139.9
+VIII	562643	NC_001140.6
+IX	439888	NC_001141.2
+X	745751	NC_001142.9
+XI	666816	NC_001143.9
+XII	1078177	NC_001144.5
+XIII	924431	NC_001145.3
+XIV	784333	NC_001146.8
+XV	1091291	NC_001147.6
+XVI	948066	NC_001148.4
