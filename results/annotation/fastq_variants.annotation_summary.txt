@@ -1,20 +1,20 @@
 # Functional annotation summary
 
-variants annotated : 98,901
-annotation rows    : 685,026
+variants annotated : 98,908
+annotation rows    : 685,040
 
 ## Impact distribution
 HIGH            240  ( 0.04%)
-MODERATE     20,226  ( 2.95%)
-LOW          40,800  ( 5.96%)
-MODIFIER    623,760  (91.06%)
+MODERATE     20,227  ( 2.95%)
+LOW          40,808  ( 5.96%)
+MODIFIER    623,765  (91.06%)
 
 ## Top consequences
-upstream_gene_variant         298,097
-downstream_gene_variant       286,825
-synonymous_variant             40,700
-intergenic_region              37,509
-missense_variant               20,226
+upstream_gene_variant         298,105
+downstream_gene_variant       286,824
+synonymous_variant             40,708
+intergenic_region              37,507
+missense_variant               20,227
 intron_variant                    705
 non_coding_transcript_exon_variant      650
 stop_gained                       153

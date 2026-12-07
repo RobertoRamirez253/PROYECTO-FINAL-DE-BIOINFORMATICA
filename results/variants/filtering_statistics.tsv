@@ -1,7 +1,7 @@
 stage	n_variants	retained_pct	description
 raw	110141	100.00	bcftools call -mv, all samples (2)
-normalised	111462	101.20	bcftools norm -m -any, left-aligned
-biallelic_snps	105579	95.86	SNPs with exactly two alleles
-dp_gq_masked	105579	95.86	DP<5 or GQ<20 set to missing
-qual_filtered	103858	94.30	QUAL>=30
-final	98901	89.79	missingness<=0.10
+normalised	111463	101.20	bcftools norm -m -any, left-aligned
+biallelic_snps	105580	95.86	SNPs with exactly two alleles
+dp_gq_masked	105580	95.86	DP<5 or GQ<20 set to missing
+qual_filtered	103864	94.30	QUAL>=30
+final	98908	89.80	missingness<=0.10

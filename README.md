@@ -17,15 +17,33 @@ Fenotipo analizado: **resistencia a cafeína 50 mM** (`YPDCAFEIN50`).
 
 ---
 
-## 1. Estructura y módulos
+## 1. Código del pipeline completo
+
+Las tres etapas están en **un solo archivo**:
+
+| Archivo | Contenido |
+|---------|-----------|
+| **`pipeline_completo.nf`** | **las tres etapas (día 1, 2 y 3) en un único archivo. Es el que se ejecuta** |
+| `main.nf` + `workflows/fastq2gwas.nf` | la misma lógica, con `--stage day1`, `day2`, `day3` o `full` |
+| `modules/local/` | los 15 procesos que invoca el pipeline |
+| `scripts/` | lógica en Python y shell que usan esos procesos |
+
+Se ejecuta con una sola orden: `nextflow run pipeline_completo.nf -profile local
+-resume` (ver §3).
+
+---
+
+## 2. Estructura y módulos
 
 ```
-main.nf  nextflow.config  README.md
-config/        manifiesto de muestras y mapeo de identificadores
-modules/local/ preprocessing · alignment · variants · gwas
-scripts/       lógica en Python y shell
-environments/  Dockerfile y environment.yml
-data/          entradas     results/  salidas     docs/  DAG     logs/  reportes
+pipeline_completo.nf   las tres etapas en un solo archivo
+main.nf                entrada por etapas (--stage)
+nextflow.config        parámetros y perfiles de ejecución
+config/                manifiesto de muestras y mapeo de identificadores
+modules/local/         preprocessing · alignment · variants · gwas
+scripts/               lógica en Python y shell
+environments/          Dockerfile y environment.yml
+data/                  entradas     results/  salidas     docs/  DAG     logs/  reportes
 ```
 
 | Etapa | Módulos |
@@ -36,7 +54,7 @@ data/          entradas     results/  salidas     docs/  DAG     logs/  reportes
 
 ---
 
-## 2. Instrucciones de ejecución
+## 3. Instrucciones de ejecución
 
 **Requisitos:** Nextflow ≥ 24.10, fastp, BWA, SAMtools, BCFtools, SnpEff,
 PLINK 2, Python 3 con pandas/NumPy/Matplotlib y Graphviz.
@@ -55,24 +73,32 @@ curl -O http://1002genomes.u-strasbg.fr/files/1011GWASMatrix.tar.gz
 
 # lecturas: con el módulo 2 (--download_fastq true) o manualmente en data/raw/fastq
 
-# ejecución por días (o completa con --stage full)
-nextflow run main.nf -profile local --stage day1 -resume -with-dag docs/dag_day1.dot
-nextflow run main.nf -profile local --stage day2 -resume -with-dag docs/dag_day2.dot
-nextflow run main.nf -profile local --stage day3 -resume -with-dag docs/dag_day3.dot
+# ejecución completa: las tres etapas en una sola corrida
+nextflow run pipeline_completo.nf -profile local -resume \
+    -with-dag docs/dag_day3.dot -with-report logs/nextflow_report.html
 
 # DAG a SVG
 dot -Tsvg docs/dag_day3.dot -o docs/dag_day3.svg
+```
+
+El pipeline completo equivale a ejecutar las tres etapas por separado (esta vía
+solo es necesaria para regenerar los tres DAG de `docs/`):
+
+```bash
+nextflow run main.nf -profile local --stage day1 -resume -with-dag docs/dag_day1.dot
+nextflow run main.nf -profile local --stage day2 -resume -with-dag docs/dag_day2.dot
+nextflow run main.nf -profile local --stage day3 -resume -with-dag docs/dag_day3.dot
 ```
 
 Parámetros principales:
 
 | Parámetro | Defecto | Descripción |
 |-----------|---------|-------------|
-| `--stage` | `full` | `day1`, `day2`, `day3` o `full` |
 | `--samples` | `config/samples.tsv` | manifiesto de muestras |
 | `--phenotype` | `YPDCAFEIN50` | columna del fenotipo cuantitativo |
 | `--n_pcs` | `10` | componentes principales como covariables |
 | `--download_fastq` | `false` | descargar las lecturas dentro del pipeline |
+| `--stage` | `full` | solo en `main.nf`: `day1`, `day2`, `day3` o `full` |
 
 **Datos.** Lecturas: ENA `ERP014555` (espejo NCBI SRA `ERR1308579`,
 `ERR1308587`). Genoma: `GCF_000146045.2` (R64). Fenotipos y genotipos
@@ -81,7 +107,7 @@ SnpEff `R64-1-1.110` la descarga el módulo 3.
 
 ---
 
-## 3. Diagramas DAG
+## 4. Diagramas DAG
 
 Los tres diagramas acumulados los genera Nextflow con `-with-dag`:
 
@@ -99,7 +125,7 @@ Los tres diagramas acumulados los genera Nextflow con `-with-dag`:
 
 ---
 
-## 4. Figuras generadas
+## 5. Figuras generadas
 
 | # | Figura | Archivo |
 |---|--------|---------|
@@ -120,15 +146,15 @@ Los tres diagramas acumulados los genera Nextflow con `-with-dag`:
 
 ---
 
-## 5. Interpretación de los resultados
+## 6. Interpretación de los resultados
 
 **Rama A (FASTQ).** Los dos aislamientos aportan 35,1 y 34,1 millones de
 lecturas (97,7 % y 98,2 % retenidas tras fastp; Q30 ≈ 93 %). Alinean al 95,1 %
 y 94,99 % con una cobertura media de 263× y 251× sobre los 16 cromosomas. El
 llamado conjunto produce **110.141 variantes crudas** que, tras normalización,
 selección de SNPs bialélicos, enmascarado de genotipos con DP < 5 o GQ < 20,
-filtro QUAL ≥ 30 y missingness ≤ 10 %, quedan en **98.901 SNPs (89,8 %)**. La
-anotación funcional identifica 20.226 variantes missense, 153 codones de parada
+filtro QUAL ≥ 30 y missingness ≤ 10 %, quedan en **98.908 SNPs (89,8 %)**. La
+anotación funcional identifica 20.227 variantes missense, 153 codones de parada
 ganados y 240 de impacto alto.
 
 **Rama B (GWAS).** La matriz publicada pasa de 82.869 a **82.721 variantes** y
@@ -158,7 +184,7 @@ parentesco residual, que el proyecto no pide corregir con matriz de parentesco.
 
 ---
 
-## 6. Referencias
+## 7. Referencias
 
 1. Peter, J. *et al.* (2018) Genome evolution across 1,011 *Saccharomyces
    cerevisiae* isolates. *Nature* 556, 339–344.
