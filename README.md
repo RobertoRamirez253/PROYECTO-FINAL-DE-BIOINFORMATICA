@@ -554,27 +554,21 @@ asociaciones causales confirmadas.
 
 Correspondencia entre lo que pide el proyecto y dónde está en este repositorio:
 
-| Entregable | Estado | Ubicación |
-|------------|:------:|-----------|
-| Repositorio GitHub | ✅ | este repositorio |
-| Pipeline Nextflow ejecutable | ✅ | `main.nf`, `workflows/`, `modules/local/` |
-| README con instalación y ejecución | ✅ | `README.md` |
-| Tres DAG acumulados | ✅ | `docs/dag_day1.svg`, `dag_day2.svg`, `dag_day3.svg` (+ `.dot`) |
-| Sample manifest | ✅ | `config/samples.tsv` |
-| Sample ID mapping | ✅ | `config/sample_id_mapping.tsv` |
-| Sample matching report | ✅ | `results/integration/sample_matching_report.tsv`, `matched_samples.tsv`, `excluded_samples.tsv` |
-| VCF filtrado | ✅ | `results/variants/variants.filtered.vcf.gz` (generado, no versionado por tamaño) |
-| VCF anotado | ✅ | `results/annotation/fastq_variants.annotated.vcf.gz` (generado, no versionado) |
-| Resultados GWAS (tabla de asociaciones) | ✅ | `results/gwas/gwas.glm.linear` (82.721 filas) + `results/figures/table_top_variants.tsv` |
-| Visualizaciones (6 obligatorias) | ✅ | `results/figures/fig1…fig6` (+ `fig7` de cobertura) |
-| Reportes fastp | ✅ | `results/qc/OS_1275.fastp.html`, `results/qc/OS_611.fastp.html` |
-| Reporte e interpretación | ✅ | `README.md` §7 (métodos) y §8 (resultados e interpretación) |
-
-Los archivos de gran tamaño (FASTQ, BAM y VCF) se regeneran ejecutando el
-pipeline y están excluidos del repositorio mediante `.gitignore`, como pide el
-enunciado. Las entradas públicas pequeñas (matriz de genotipos de 6 MB y tabla
-de fenotipos) sí se versionan para que la rama B pueda reproducirse sin
-descargar nada.
+| Entregable | Ubicación |
+|------------|-----------|
+| Repositorio GitHub | este repositorio |
+| Pipeline Nextflow ejecutable | `main.nf`, `workflows/`, `modules/local/` |
+| README con instalación y ejecución | `README.md` |
+| Tres DAG acumulados | `docs/dag_day1.svg`, `dag_day2.svg`, `dag_day3.svg` (+ `.dot`) |
+| Sample manifest | `config/samples.tsv` |
+| Sample ID mapping | `config/sample_id_mapping.tsv` |
+| Sample matching report | `results/integration/sample_matching_report.tsv`, `matched_samples.tsv`, `excluded_samples.tsv` |
+| VCF filtrado | `results/variants/variants.filtered.vcf.gz` (generado, no versionado por tamaño) |
+| VCF anotado | `results/annotation/fastq_variants.annotated.vcf.gz` (generado, no versionado) |
+| Resultados GWAS (tabla de asociaciones) | `results/gwas/gwas.glm.linear` (82.721 filas) + `results/figures/table_top_variants.tsv` |
+| Visualizaciones (6 obligatorias) | `results/figures/fig1…fig6` (+ `fig7` de cobertura) |
+| Reportes fastp | `results/qc/OS_1275.fastp.html`, `results/qc/OS_611.fastp.html` |
+| Reporte e interpretación | `README.md` §7 (métodos) y §8 (resultados e interpretación) |
 
 ---
 
