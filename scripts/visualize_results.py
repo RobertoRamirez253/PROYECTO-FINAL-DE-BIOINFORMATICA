@@ -83,15 +83,23 @@ def fig_variant_filtering(path: Path, out: Path) -> dict:
     rows = [r for r in read_tsv(path) if r.get("stage")]
     stages = [r["stage"] for r in rows]
     counts = [int(float(r["n_variants"])) for r in rows]
-    labels = [s.replace("_", " ") for s in stages]
+    stage_es = {
+        "raw": "crudas",
+        "normalised": "normalizadas",
+        "biallelic_snps": "SNPs bialélicos",
+        "dp_gq_masked": "DP/GQ enmascarados",
+        "qual_filtered": "QUAL filtrado",
+        "final": "finales",
+    }
+    labels = [stage_es.get(s, s.replace("_", " ")) for s in stages]
 
     fig, ax = plt.subplots(figsize=(7.2, 3.9))
     bars = ax.bar(range(len(counts)), counts, color=PALETTE[0], width=0.65)
     bars[-1].set_color(PALETTE[2])
     ax.set_xticks(range(len(counts)))
     ax.set_xticklabels(labels, rotation=25, ha="right")
-    ax.set_ylabel("number of variants")
-    ax.set_title("Variant filtering cascade (FASTQ branch)")
+    ax.set_ylabel("número de variantes")
+    ax.set_title("Cascada de filtrado de variantes (rama FASTQ)")
     ax.set_yscale("log")
     for i, v in enumerate(counts):
         ax.text(i, v * 1.12, f"{v:,}", ha="center", va="bottom", fontsize=8)
@@ -116,7 +124,29 @@ def fig_consequences(path: Path, out: Path) -> dict:
             continue
     cons_rows.sort(key=lambda r: -r[1])
     cons_rows = cons_rows[:12]
-    names = [c.replace("_", " ") for c, _, _ in cons_rows]
+    consequence_es = {
+        "upstream_gene_variant": "aguas arriba del gen",
+        "downstream_gene_variant": "aguas abajo del gen",
+        "synonymous_variant": "sinónima",
+        "intergenic_region": "intergénica",
+        "missense_variant": "missense",
+        "intron_variant": "intrónica",
+        "stop_gained": "codón de parada ganado",
+        "stop_retained_variant": "parada conservada",
+        "start_lost": "inicio perdido",
+        "stop_lost": "parada perdida",
+        "start_retained_variant": "inicio conservado",
+        "splice_region_variant": "región de splicing",
+        "splice_acceptor_variant": "acceptor de splicing",
+        "splice_donor_variant": "donador de splicing",
+        "frameshift_variant": "cambio de marco",
+        "inframe_insertion": "inserción en marco",
+        "inframe_deletion": "deleción en marco",
+        "non_coding_transcript_exon_variant": "exón no codificante",
+        "5_prime_UTR_variant": "región 5' UTR",
+        "3_prime_UTR_variant": "región 3' UTR",
+    }
+    names = [consequence_es.get(c, c.replace("_", " ")) for c, _, _ in cons_rows]
     values = [v for _, v, _ in cons_rows]
 
     fig, ax = plt.subplots(figsize=(7.2, 4.2))
@@ -124,8 +154,8 @@ def fig_consequences(path: Path, out: Path) -> dict:
     ax.barh(range(len(values))[::-1], values, color=colors[:len(values)])
     ax.set_yticks(range(len(values))[::-1])
     ax.set_yticklabels(names, fontsize=8.5)
-    ax.set_xlabel("number of variants (FASTQ branch, annotated with SnpEff)")
-    ax.set_title("Functional consequences")
+    ax.set_xlabel("número de variantes (rama FASTQ, anotadas con SnpEff)")
+    ax.set_title("Consecuencias funcionales")
     for i, v in zip(range(len(values))[::-1], values):
         ax.text(v * 1.01, i, f"{v:,}", va="center", fontsize=7.5)
     ax.set_xscale("log")
@@ -155,10 +185,10 @@ def fig_pca(eigenvec: Path, eigenval: Path, out: Path, phenotype_name: str) -> d
 
     fig, ax = plt.subplots(figsize=(5.6, 4.6))
     ax.scatter(pc1, pc2, s=9, alpha=0.55, color=PALETTE[0], edgecolors="none",
-               label=f"n = {len(vectors)} isolates")
-    ax.set_xlabel(f"PC1 ({var[0]:.1f}% of variance)")
-    ax.set_ylabel(f"PC2 ({var[1]:.1f}% of variance)")
-    ax.set_title(f"Population structure of {len(vectors)} S. cerevisiae isolates")
+               label=f"n = {len(vectors)} aislamientos")
+    ax.set_xlabel(f"PC1 ({var[0]:.1f} % de la varianza)")
+    ax.set_ylabel(f"PC2 ({var[1]:.1f} % de la varianza)")
+    ax.set_title(f"Estructura poblacional de {len(vectors)} aislamientos de S. cerevisiae")
     ax.legend(loc="upper right", frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(out)
@@ -224,17 +254,17 @@ def fig_manhattan(rows: list[dict], sizes: dict[str, int], out: Path,
                    edgecolors="none")
     bonferroni = -math.log10(alpha / len(pvals))
     ax.axhline(bonferroni, color="#c53030", lw=1.0, ls="--",
-               label=f"Bonferroni alpha = {alpha}/{len(pvals):,} -> {bonferroni:.2f}")
+               label=f"Bonferroni α = {alpha}/{len(pvals):,} → {bonferroni:.2f}")
     suggestive = -math.log10(1.0 / len(pvals))
-    ax.axhline(suggestive, color="#718096", lw=0.8, ls=":", label="suggestive (p = 1/M)")
+    ax.axhline(suggestive, color="#718096", lw=0.8, ls=":", label="sugestiva (p = 1/M)")
     for hit in top_hits[:3]:
         y = -math.log10(float(hit["P"]))
         x = offsets.get(hit["CHROM"], 0) + int(float(hit["POS"]))
         ax.annotate(hit["ID"], (x, y), textcoords="offset points", xytext=(3, 4),
                     fontsize=6.5, color="#742a2a")
-    ax.set_xlabel("chromosome (I..XVI, concatenated)")
+    ax.set_xlabel("cromosoma (I..XVI, concatenados)")
     ax.set_ylabel(r"$-\log_{10}(p)$")
-    ax.set_title(f"GWAS of caffeine 50 mM resistance (linear regression, {n_pcs} PCs)")
+    ax.set_title(f"GWAS de resistencia a cafeína 50 mM (regresión lineal, {n_pcs} PCs)")
     ax.set_xticks([offsets[c] + sizes[c] / 2 for c in order])
     ax.set_xticklabels(order, fontsize=7.5)
     ax.legend(loc="upper right", frameon=False, fontsize=7.5)
@@ -260,10 +290,10 @@ def fig_qq(rows: list[dict], out: Path) -> dict:
     fig, ax = plt.subplots(figsize=(4.8, 4.6))
     ax.scatter(expected, observed, s=6, alpha=0.6, color=PALETTE[0], edgecolors="none")
     lim = max(expected.max(), observed.max()) * 1.03
-    ax.plot([0, lim], [0, lim], color="#c53030", lw=1.0, ls="--", label="null expectation")
-    ax.set_xlabel(r"expected $-\log_{10}(p)$")
-    ax.set_ylabel(r"observed $-\log_{10}(p)$")
-    ax.set_title(f"QQ plot (lambda = {lam:.3f})")
+    ax.plot([0, lim], [0, lim], color="#c53030", lw=1.0, ls="--", label="esperado bajo la hipótesis nula")
+    ax.set_xlabel(r"$-\log_{10}(p)$ esperado")
+    ax.set_ylabel(r"$-\log_{10}(p)$ observado")
+    ax.set_title(f"Gráfico QQ (λ = {lam:.3f})")
     ax.legend(loc="upper left", frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(out)
@@ -298,7 +328,7 @@ def fig_genotype_phenotype(raw: Path, out: Path, top_id: str) -> dict:
 
     fig, ax = plt.subplots(figsize=(5.0, 4.0))
     data = [v for _, v in present]
-    labels = [f"dosage {k}\n(n={len(v)})" for k, v in present]
+    labels = [f"dosis {k}\n(n={len(v)})" for k, v in present]
     bp = ax.boxplot(data, patch_artist=True, widths=0.5, showfliers=False,
                     medianprops={"color": "#1a202c", "lw": 1.2})
     for patch, color in zip(bp["boxes"], PALETTE):
@@ -309,8 +339,8 @@ def fig_genotype_phenotype(raw: Path, out: Path, top_id: str) -> dict:
         ax.scatter(rng.normal(i, 0.06, len(values)), values, s=5, alpha=0.5,
                    color="#2d3748", edgecolors="none")
     ax.set_xticklabels(labels)
-    ax.set_ylabel("growth ratio (caffeine 50 mM / YPD)")
-    ax.set_title(f"Top association: {top_id}")
+    ax.set_ylabel("razón de crecimiento (cafeína 50 mM / YPD)")
+    ax.set_title(f"Asociación principal: {top_id}")
     fig.tight_layout()
     fig.savefig(out)
     plt.close(fig)
@@ -328,9 +358,9 @@ def fig_coverage(path: Path, out: Path) -> dict:
     fig, ax = plt.subplots(figsize=(7.2, 3.2))
     ax.bar(chroms, depth, color=PALETTE[0])
     ax.axhline(np.mean(depth), color="#c53030", ls="--", lw=1,
-               label=f"mean = {np.mean(depth):.1f}x")
-    ax.set_ylabel("mean depth (x)")
-    ax.set_title("Chromosome coverage of the sequenced isolate")
+               label=f"media = {np.mean(depth):.1f}x")
+    ax.set_ylabel("profundidad media (x)")
+    ax.set_title("Cobertura por cromosoma del aislamiento secuenciado")
     ax.tick_params(axis="x", labelsize=7)
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
@@ -395,23 +425,23 @@ def main() -> int:
     if Path(args.phenotypes_plink).exists():
         with opener(Path(args.phenotypes_plink)) as fh:
             n_samples = max(sum(1 for _ in fh) - 1, 0)
-    lines = ["# GWAS and QC summary", "",
-             f"phenotype: {args.phenotype_name}",
-             f"samples in GWAS: {n_samples}",
-             f"variants tested: {results['manhattan']['n_tested']:,}",
-             f"Bonferroni threshold: p < {10 ** -results['manhattan']['bonferroni']:.3e} "
+    lines = ["# Resumen del GWAS y del control de calidad", "",
+             f"fenotipo: {args.phenotype_name}",
+             f"muestras en el GWAS: {n_samples}",
+             f"variantes evaluadas: {results['manhattan']['n_tested']:,}",
+             f"umbral de Bonferroni: p < {10 ** -results['manhattan']['bonferroni']:.3e} "
              f"(-log10 = {results['manhattan']['bonferroni']:.2f})",
-             f"genomic inflation lambda: {results['qq']['lambda']:.3f}",
-             f"top variant: {top['ID']} ({top['CHROM']}:{top['POS']}) "
+             f"factor de inflación genómica (lambda): {results['qq']['lambda']:.3f}",
+             f"variante principal: {top['ID']} ({top['CHROM']}:{top['POS']}) "
              f"beta={top.get('BETA')} p={top.get('P')}",
-             f"PCA: PC1 {results['pca']['pc1_var']:.1f}% / PC2 {results['pca']['pc2_var']:.1f}% "
-             f"of variance over {results['pca']['n']} isolates",
+             f"PCA: PC1 {results['pca']['pc1_var']:.1f} % / PC2 {results['pca']['pc2_var']:.1f} % "
+             f"de la varianza sobre {results['pca']['n']} aislamientos",
              ""]
     n_sig = sum(1 for r in gwas if float(r["P"]) < 10 ** -results["manhattan"]["bonferroni"])
-    lines.append(f"variants below Bonferroni: {n_sig}")
+    lines.append(f"variantes por debajo de Bonferroni: {n_sig}")
     if n_sig == 0:
-        lines.append("interpretation: no genome-wide significant association; the top "
-                     "variants must be described as prioritised/exploratory.")
+        lines.append("interpretación: no hay asociación significativa a nivel de genoma; las "
+                     "variantes principales deben describirse como priorizadas o exploratorias.")
     with (outdir / "gwas_report.txt").open("w") as fh:
         fh.write("\n".join(lines) + "\n")
     print("\n".join(lines))
