@@ -8,7 +8,7 @@ process REPORT_RESULTS {
     tag "report"
     label 'process_low'
     publishDir "${params.outdir}/figures", mode: 'copy',
-               pattern: "{fig*.png,table_top_variants.tsv,gwas_report.txt}"
+               pattern: "{fig*.png,table_top_variants.tsv,gwas_report.txt,figure_summary.json}"
 
     input:
     path filtering_stats
@@ -27,6 +27,7 @@ process REPORT_RESULTS {
     path "fig*.png", emit: figures
     path "table_top_variants.tsv", emit: table
     path "gwas_report.txt", emit: report
+    path "figure_summary.json", emit: summary
 
     script:
     """

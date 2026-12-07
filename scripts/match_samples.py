@@ -52,6 +52,7 @@ def read_plink_samples(path: Path) -> list[tuple[str, str]]:
 def read_eigenvec(path: Path, n_pcs: int) -> tuple[list[tuple[str, str]], dict[str, list[float]]]:
     rows: list[tuple[str, str]] = []
     values: dict[str, list[float]] = {}
+    available = None
     with opener(path) as fh:
         for line in fh:
             if not line.strip():
@@ -60,6 +61,15 @@ def read_eigenvec(path: Path, n_pcs: int) -> tuple[list[tuple[str, str]], dict[s
             if fields[0].startswith("#"):
                 continue
             fid, iid = fields[0], fields[1]
+            if available is None:
+                available = len(fields) - 2
+                if available < n_pcs:
+                    sys.exit(
+                        f"[match_samples] ERROR the eigenvec file only has "
+                        f"{available} principal components but {n_pcs} were requested. "
+                        f"Re-run the pca module with at least {n_pcs} components "
+                        f"(the pipeline does this automatically)."
+                    )
             rows.append((fid, iid))
             values[iid] = [float(x) for x in fields[2:2 + n_pcs]]
     return rows, values

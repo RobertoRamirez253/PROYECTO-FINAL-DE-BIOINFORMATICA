@@ -3,6 +3,7 @@
 ## From FASTQ to GWAS — *Saccharomyces cerevisiae* (1002 Yeast Genomes)
 
 [![Nextflow](https://img.shields.io/badge/Nextflow-DSL2-23aa62?logo=nextflow)](https://www.nextflow.io/)
+[![smoke tests](https://github.com/RobertoRamirez253/PROYECTO-FINAL-DE-BIOINFORMATICA/actions/workflows/ci.yml/badge.svg)](https://github.com/RobertoRamirez253/PROYECTO-FINAL-DE-BIOINFORMATICA/actions/workflows/ci.yml)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 ![Organismo](https://img.shields.io/badge/organismo-Saccharomyces%20cerevisiae-orange)
 ![Datos](https://img.shields.io/badge/datos-1002%20Yeast%20Genomes-purple)
@@ -135,7 +136,9 @@ declarar cuál es el alelo de referencia y la orientación cambia variante a
 variante. Por eso la rama A se documenta como **demostración técnica del ciclo
 FASTQ → VCF anotado** y el GWAS poblacional se realiza íntegramente con la
 rama B, cuyos identificadores sí están verificados. Los reportes de identidad
-quedan en `results/integration/identity_OS_{1275,611}/identity_report.txt`.
+quedan en `results/integration/identity_report_OS_1275.txt` y
+`results/integration/identity_report_OS_611.txt`, con el ranking completo de
+candidatos en `results/integration/identity_ranking_OS_*.tsv`.
 
 ---
 
@@ -228,7 +231,7 @@ bash scripts/run_pipeline.sh day3      # ejecuta los tres días y renderiza los 
 | `--stage` | `full` | `day1`, `day2`, `day3` o `full` |
 | `--samples` | `config/samples.tsv` | Manifiesto de muestras |
 | `--phenotype` | `YPDCAFEIN50` | Columna del fenotipo cuantitativo |
-| `--n_pcs` | `10` | Componentes principales como covariables |
+| `--n_pcs` | `10` | Componentes principales como covariables (el módulo PCA calcula siempre `max(n_pcs, 10)`) |
 | `--min_maf` / `--min_mac` | 0.05 / 5 | Filtros poblacionales |
 | `--min_qual` / `--min_dp` / `--min_gq` | 30 / 5 / 20 | Filtros técnicos de variantes |
 | `--max_variant_missing` | 0.10 | Missingness máxima por variante |
@@ -549,6 +552,16 @@ sinónimas o reguladoras, lo que es consistente con que actúan como **marcadore
 en desequilibrio de ligamiento** con la variante causal, no como el cambio
 funcional en sí. Por eso se presentan como **variantes priorizadas**, no como
 asociaciones causales confirmadas.
+
+### 8.5 Documentación adicional
+
+| Documento | Contenido |
+|-----------|-----------|
+| [`docs/INFORME_DIA3.md`](docs/INFORME_DIA3.md) | Informe del día 3: integración validada, PCA, GWAS, sensibilidad, anotación e interpretación, con el checklist de validación del proyecto |
+| [`CHANGELOG.md`](CHANGELOG.md) | Historial de los tres días de trabajo y de la revisión final |
+| `results/reports/nextflow_report_day3.html` | Reporte de ejecución de Nextflow (tiempos, CPU, memoria por tarea) |
+| `results/reports/trace_day3.tsv` | Traza máquina-legible de la misma ejecución |
+| `results/integration/sample_matching_report.tsv` | Validación de la integración genotipo–fenotipo |
 
 ---
 

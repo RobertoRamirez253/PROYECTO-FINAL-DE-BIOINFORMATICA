@@ -301,6 +301,10 @@ v59 [label="FASTQ2GWAS:REPORT_RESULTS"];
 v8 -> v59 [label="sizes"];
 
 v59 [label="FASTQ2GWAS:REPORT_RESULTS"];
+v63 [shape=point];
+v59 -> v63;
+
+v59 [label="FASTQ2GWAS:REPORT_RESULTS"];
 v62 [shape=point];
 v59 -> v62;
 
